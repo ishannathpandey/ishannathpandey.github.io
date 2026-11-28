@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishan Nath Pandey</title>
+<meta name="description" content="Ishan Nath Pandey — Program Manager with 6+ years leading global programs, digital operations and cross-functional delivery.">
+<meta property="og:title" content="Ishan Nath Pandey — Program Manager">
+<meta property="og:description" content="6+ years leading high-visibility global programs, digital operations and cross-functional delivery.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1020'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%237aa2ff'>IP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --bg-2:#ecebe5; --surface:#ffffff; --ink:#0d1220; --ink-2:#3a4256; --muted:#6b7285;
+  --line:rgba(13,18,32,.10); --accent:#2f5bff; --accent-2:#0fa39a; --accent-soft:rgba(47,91,255,.10);
+  --glow:rgba(47,91,255,.16); --particle:47,91,255; --shadow:0 10px 30px -12px rgba(13,18,32,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#080b14; --bg-2:#0e1322; --surface:#111729; --ink:#eef1f8; --ink-2:#c3c9d8; --muted:#8a92a8;
+    --line:rgba(238,241,248,.09); --accent:#7aa2ff; --accent-2:#3ee0c8; --accent-soft:rgba(122,162,255,.12);
+    --glow:rgba(122,162,255,.14); --particle:122,162,255; --shadow:0 20px 40px -18px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#080b14; --bg-2:#0e1322; --surface:#111729; --ink:#eef1f8; --ink-2:#c3c9d8; --muted:#8a92a8;
+  --line:rgba(238,241,248,.09); --accent:#7aa2ff; --accent-2:#3ee0c8; --accent-soft:rgba(122,162,255,.12);
+  --glow:rgba(122,162,255,.14); --particle:122,162,255; --shadow:0 20px 40px -18px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+/* ---------- cursor ---------- */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;
+  transform:translate3d(-100px,-100px,0);opacity:0;transition:opacity .3s}
+.cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent)}
+.cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--accent);
+  transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.cursor-ring.hover{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--accent-soft);border-color:transparent}
+.cursor-ring.down{width:28px;height:28px;margin:-14px 0 0 -14px}
+@media (pointer:fine){ body.has-cursor, body.has-cursor a, body.has-cursor button{cursor:none} body.has-cursor .cursor-dot, body.has-cursor .cursor-ring{opacity:1} }
+
+/* page spotlight that follows cursor */
+.spotlight{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(600px circle at var(--sx,50%) var(--sy,30%),var(--glow),transparent 60%)}
+main,header,footer{position:relative;z-index:1}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:100}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1120px,100% - 32px);
+  display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);transition:box-shadow .3s}
+nav.scrolled{box-shadow:var(--shadow)}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{font-size:.88rem;color:var(--ink-2);padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--accent-soft)}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);
+  display:grid;place-items:center;margin-left:6px}
+.theme-btn svg{width:18px;height:18px}
+@media (max-width:760px){ .nav-links a:not(.keep){display:none} }
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;color:var(--ink-2);
+  padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 0 var(--accent-2);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(2.8rem,8.5vw,6.6rem);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:26px 0 22px}
+h1 .serif{font-style:italic;letter-spacing:-.02em;color:var(--accent)}
+h1 .line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+h1 .line > span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .line:nth-child(2) > span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.role{font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--ink-2);max-width:720px}
+.role .typed{color:var(--ink);font-weight:700;border-right:2px solid var(--accent);padding-right:3px;white-space:nowrap}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:background .25s,color .25s,border-color .25s;will-change:transform}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:not(.primary):hover{border-color:var(--accent);color:var(--accent)}
+.btn svg{width:17px;height:17px}
+.btn .inner{display:inline-flex;align-items:center;gap:10px;pointer-events:none}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:1;font-size:.75rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint i{width:1px;height:40px;background:linear-gradient(var(--muted),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- sections ---------- */
+section{padding:110px 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:50px;flex-wrap:wrap}
+.sec-num{font-size:.85rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-.035em;line-height:1.05;font-weight:800}
+h2 .serif{font-style:italic;color:var(--accent);letter-spacing:-.01em}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.stat{background:var(--surface);padding:34px 28px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),var(--accent-soft),transparent 70%)}
+.stat:hover::before{opacity:1}
+.stat .num{font-size:clamp(2.2rem,4.4vw,3.3rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;position:relative}
+.stat .num small{font-size:.55em;color:var(--accent);margin-left:2px}
+.stat p{color:var(--muted);font-size:.9rem;margin-top:12px;position:relative}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start}
+.about p.lead{font-size:clamp(1.25rem,2.3vw,1.6rem);line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
+.about p.lead em{font-family:"Instrument Serif",serif;font-size:1.12em;color:var(--accent)}
+.about p.body{color:var(--ink-2);margin-top:22px}
+.facts{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:8px 24px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--muted)} .facts dd{font-weight:600;text-align:right}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:36px}}
+
+/* projects / tilt cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;perspective:1200px}
+.card{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:34px;
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;overflow:hidden}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:var(--shadow)}
+.card .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--accent-soft),transparent 65%)}
+.card:hover .glare{opacity:1}
+.card > *:not(.glare){position:relative;transform:translateZ(30px)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  background:var(--accent-soft);padding:6px 11px;border-radius:999px}
+.card h3{font-size:1.45rem;letter-spacing:-.025em;line-height:1.2;margin:18px 0 6px}
+.card .where{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.card ul{list-style:none;display:grid;gap:12px}
+.card li{color:var(--ink-2);font-size:.95rem;padding-left:22px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--accent)}
+.metrics{display:flex;gap:26px;margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.metrics b{display:block;font-size:1.5rem;letter-spacing:-.03em}
+.metrics span{font-size:.8rem;color:var(--muted)}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+
+/* timeline */
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline .fill{position:absolute;left:7px;top:8px;width:2px;height:0;background:linear-gradient(var(--accent),var(--accent-2));transition:height .15s linear}
+.job{position:relative;padding-bottom:56px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);
+  border:2px solid var(--accent);box-shadow:0 0 0 6px var(--bg)}
+.job-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.job h3{font-size:clamp(1.3rem,2.6vw,1.75rem);letter-spacing:-.025em;line-height:1.2}
+.job .co{color:var(--accent);font-weight:600;margin-top:4px}
+.date{font-size:.85rem;color:var(--muted);font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.job ul{list-style:none;margin-top:20px;display:grid;gap:12px;max-width:820px}
+.job li{color:var(--ink-2);padding-left:22px;position:relative}
+.job li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+.job li b{color:var(--ink)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.skill-group{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--surface)}
+.skill-group h3{font-size:1.05rem;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.skill-group h3 i{width:30px;height:30px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-style:normal;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.84rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);
+  transition:transform .25s,background .25s,color .25s,border-color .25s;will-change:transform}
+.chip:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (max-width:960px){.skills{grid-template-columns:1fr}}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;white-space:nowrap;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee .track{display:inline-flex;gap:46px;animation:scroll 38s linear infinite;font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700;letter-spacing:-.03em}
+.marquee .track span{display:inline-flex;align-items:center;gap:46px;color:var(--muted)}
+.marquee .track span::after{content:"✦";color:var(--accent);font-size:.6em}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.edu-card{border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--surface)}
+.edu-card h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.edu-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.edu-item:last-child{border-bottom:0}
+.edu-item b{display:block;font-size:1.02rem;letter-spacing:-.01em}
+.edu-item span{color:var(--muted);font-size:.9rem}
+.cert{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
+.cert:last-child{border-bottom:0}
+.cert i{width:8px;height:8px;border-radius:50%;background:var(--accent-2);flex:none}
+.cert .pill{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+@media (max-width:860px){.edu{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;padding:140px 0 120px}
+.contact h2{font-size:clamp(2.6rem,8vw,6rem);letter-spacing:-.05em;line-height:1}
+.contact p{color:var(--ink-2);max-width:560px;margin:24px auto 40px;font-size:1.1rem}
+.contact .hero-cta{justify-content:center}
+.mail{display:inline-block;margin-top:34px;font-size:clamp(1rem,2.6vw,1.4rem);font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:4px;word-break:break-all}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none} h1 .line > span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="spotlight" id="spotlight"></div>
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<nav id="nav">
+  <a href="#top" class="logo keep">Ishan<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="keep">Contact</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow"><span class="pulse"></span>Program Manager · Merck Life Sciences</span>
+    <h1>
+      <span class="line"><span>Ishan Nath</span></span>
+      <span class="line"><span><span class="serif">Pandey</span></span></span>
+    </h1>
+    <p class="role">I'm a <span class="typed" id="typed">Program Manager</span><br>delivering high-visibility global programs, from heads-of-state conferences to digital platforms reaching millions.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn primary" data-magnetic><span class="inner">Get in touch
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="Ishan-Pandey-Resume.pdf" class="btn" download data-magnetic><span class="inner">Download résumé
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span></a>
+      <a href="https://www.linkedin.com/in/ishannathpandey" target="_blank" rel="noopener" class="btn" data-magnetic><span class="inner">LinkedIn
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></span></a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll<i></i></div>
+</header>
+
+<main>
+  <!-- impact -->
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><div class="num"><span data-count="3.7" data-dec="1">0</span><small>x</small></div><p>Social reach growth: 2.3M → 8.6M followers in 3 years</p></div>
+        <div class="stat"><div class="num"><span data-count="100">0</span><small>K+</small></div><p>Global livestream viewers for flagship virtual events</p></div>
+        <div class="stat"><div class="num"><span data-count="500">0</span><small>+</small></div><p>Delegates at global conferences incl. Presidents &amp; Ministers</p></div>
+        <div class="stat"><div class="num"><small style="margin:0 2px 0 0">$</small><span data-count="100">0</span><small>K/yr</small></div><p>CSR prize money disbursed to award recipients</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">01</span><h2>About <span class="serif">me</span></h2></div>
+      <div class="about">
+        <div class="reveal">
+          <p class="lead">Program Manager with <em>6+ years</em> across digital operations, content strategy and cross-functional delivery, including <em>~4 years</em> leading global programs for a Fortune 500 life sciences company.</p>
+          <p class="body">I've coordinated on-site operations for international conferences attended by heads of state and government ministers, managed six-figure CSR budgets, and scaled an organisation's social reach 3.7x. I like turning complex, many-stakeholder programs into calm, well-run delivery, whether that's a summit in Africa, a livestream to 100k viewers or a data pipeline tracking 500+ award applicants.</p>
+          <p class="body">I work across Agile, Waterfall and hybrid delivery, with a focus on stakeholder management, risk and getting things done on time.</p>
+        </div>
+        <dl class="facts reveal">
+          <div><dt>Current role</dt><dd>Community Awareness Program Manager</dd></div>
+          <div><dt>Organisation</dt><dd>Merck Life Sciences</dd></div>
+          <div><dt>Experience</dt><dd>6+ years</dd></div>
+          <div><dt>Education</dt><dd>PGDBA, FMS (B.H.U.)</dd></div>
+          <div><dt>Currently</dt><dd>Pursuing PMP</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Program Strategy</span><span>Stakeholder Management</span><span>Risk Management</span><span>Agile &amp; Waterfall</span><span>Budget Ownership</span><span>Global Events</span><span>Digital Operations</span><span>KPI Tracking</span>
+      <span>Program Strategy</span><span>Stakeholder Management</span><span>Risk Management</span><span>Agile &amp; Waterfall</span><span>Budget Ownership</span><span>Global Events</span><span>Digital Operations</span><span>KPI Tracking</span>
+    </div>
+  </div>
+
+  <!-- projects -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">02</span><h2>Key projects &amp; <span class="serif">impact</span></h2></div>
+      <div class="cards">
+        <article class="card tilt reveal">
+          <div class="glare"></div>
+          <span class="tag">Global Events</span>
+          <h3>Global Flagship Conference Program</h3>
+          <p class="where">Merck Life Sciences · Africa &amp; Dubai</p>
+          <ul>
+            <li>Directed on-site operations (logistics, agenda and protocol) for the flagship annual global conference, attended by Presidents, First Ladies, Health Ministers, medical experts and alumni.</li>
+            <li>Directed livestream production for Health Media Trainings, Virtual Conferences and Award Ceremonies, with post-event analytics reporting.</li>
+          </ul>
+          <div class="metrics"><div><b>500+</b><span>in-person audience</span></div><div><b>100K+</b><span>livestream viewers</span></div></div>
+        </article>
+        <article class="card tilt reveal">
+          <div class="glare"></div>
+          <span class="tag">Data &amp; CSR</span>
+          <h3>Merck Foundation Awards</h3>
+          <p class="where">Applicant pipeline &amp; CSR disbursement</p>
+          <ul>
+            <li>Built and run the end-to-end applicant data-tracking pipeline that monitors candidate progress and program metrics.</li>
+            <li>Manage prize-money disbursement for CSR award winners, keeping reimbursement accurate and on time.</li>
+          </ul>
+          <div class="metrics"><div><b>500+</b><span>participants tracked</span></div><div><b>~$100K</b><span>disbursed per year</span></div></div>
+        </article>
+        <article class="card tilt reveal">
+          <div class="glare"></div>
+          <span class="tag">Digital Growth</span>
+          <h3>Global Social &amp; Web Platforms</h3>
+          <p class="where">Merck Life Sciences · 18 platforms</p>
+          <ul>
+            <li>Own the full digital asset and content lifecycle across 18 global social media and web platforms, aligned to brand and organisational goals.</li>
+            <li>Ran a full-funnel digital strategy that grew the following from 2.3M to 8.6M.</li>
+          </ul>
+          <div class="metrics"><div><b>3.7x</b><span>audience growth</span></div><div><b>8.6M</b><span>followers</span></div></div>
+        </article>
+        <article class="card tilt reveal">
+          <div class="glare"></div>
+          <span class="tag">Growth Marketing</span>
+          <h3>Customer Acquisition Campaigns</h3>
+          <p class="where">Vaoo Adtech</p>
+          <ul>
+            <li>Built and ran content calendars, scripts and campaigns that helped bring in 110K new customers.</li>
+            <li>Led and mentored an 8-person production team on video and campaign work.</li>
+          </ul>
+          <div class="metrics"><div><b>110K</b><span>new customers</span></div><div><b>11 mo</b><span>timeframe</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- experience -->
+  <section id="experience" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">03</span><h2>Experience</h2></div>
+      <div class="timeline" id="timeline">
+        <div class="fill" id="tlFill"></div>
+        <div class="job reveal">
+          <div class="job-top">
+            <div><h3>Community Awareness Program Manager</h3><div class="co">Merck Life Sciences</div></div>
+            <span class="date">Nov 2022 — Present</span>
+          </div>
+          <ul>
+            <li>Own the end-to-end digital asset and content lifecycle across <b>18 global social media and web platforms</b>.</li>
+            <li>Scaled the organisation's social following from <b>2.3M to 8.6M (3.7x)</b> over 3 years through a full-funnel digital strategy.</li>
+            <li>Led operational planning and coordination for flagship annual global conferences in <b>Africa and Dubai</b>, with 500+ attendees including senior government officials.</li>
+            <li>Manage <b>~$100K/year</b> in CSR prize-money disbursement across award recipients.</li>
+            <li>Own the applicant data-tracking pipeline for the Merck Foundation Awards (<b>500+ participants</b>).</li>
+            <li>Run livestream technical production for flagship virtual events with <b>100K+ viewers</b>.</li>
+          </ul>
+        </div>
+        <div class="job reveal">
+          <div class="job-top">
+            <div><h3>Content Marketing Manager</h3><div class="co">Early career · Vaoo Adtech, Kha Creation, Ideatelabs, QED42 Engineering</div></div>
+            <span class="date">Aug 2019 — Jun 2022</span>
+          </div>
+          <ul>
+            <li>At Vaoo Adtech, built content calendars, scripts and campaigns that contributed to <b>110K new customers in 11 months</b>, and led an <b>8-person</b> production team.</li>
+            <li>Wrote blog, SEO and social content across <b>11+ client and company accounts</b> in technology, consumer and marketing.</li>
+            <li>Managed communication, budgets, invoices, payments and deliverables for external vendors and suppliers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- skills -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2>Core <span class="serif">competencies</span></h2></div>
+      <div class="skills">
+        <div class="skill-group reveal">
+          <h3><i>◆</i>Program &amp; Project Management</h3>
+          <div class="chips">
+            <span class="chip">Program Strategy &amp; Delivery</span><span class="chip">Stakeholder Management</span><span class="chip">Risk &amp; Resource Mgmt</span><span class="chip">Budget Management</span><span class="chip">Project Governance</span><span class="chip">Cross-Functional Leadership</span><span class="chip">Agile / Waterfall / Hybrid</span><span class="chip">Vendor Management</span><span class="chip">KPI &amp; Metrics Tracking</span><span class="chip">Process Improvement</span><span class="chip">Healthcare Management</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3><i>◇</i>Tools &amp; Platforms</h3>
+          <div class="chips">
+            <span class="chip">Jira</span><span class="chip">Tableau</span><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">PowerPoint</span><span class="chip">Word</span><span class="chip">Google Sheets</span><span class="chip">Canva</span><span class="chip">Figma</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3><i>○</i>Digital &amp; Content Operations</h3>
+          <div class="chips">
+            <span class="chip">Digital Asset Management</span><span class="chip">Content Strategy</span><span class="chip">Calendar Management</span><span class="chip">Social Media Strategy</span><span class="chip">HTML / CSS / JS</span><span class="chip">Premiere Pro</span><span class="chip">After Effects</span><span class="chip">Photoshop</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- education -->
+  <section id="education" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">05</span><h2>Education &amp; <span class="serif">certifications</span></h2></div>
+      <div class="edu">
+        <div class="edu-card reveal">
+          <h3>Education</h3>
+          <div class="edu-item"><b>Post Graduate Diploma in Business Administration</b><span>Faculty of Management Studies, Banaras Hindu University</span></div>
+          <div class="edu-item"><b>Bachelor of Engineering</b><span>University of Mumbai</span></div>
+        </div>
+        <div class="edu-card reveal">
+          <h3>Certifications</h3>
+          <div class="cert"><i></i>Project Management Professional (PMP)<span class="pill">In progress</span></div>
+          <div class="cert"><i></i>Meta Certified Social Media Marketer</div>
+          <div class="cert"><i></i>Google Ads Display</div>
+          <div class="cert"><i></i>YouTube Creative Essentials (Google)</div>
+          <div class="cert"><i></i>HubSpot Content Marketing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <h2>Let's build something <span class="serif" style="color:var(--accent);font-style:italic">great</span>.</h2>
+      <p>Open to Program and Project Management roles. If you're running something ambitious and need it delivered well, let's talk.</p>
+      <div class="hero-cta">
+        <a href="mailto:ishanpandey1995@gmail.com" class="btn primary" data-magnetic><span class="inner">Email me
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span></a>
+        <a href="https://www.linkedin.com/in/ishannathpandey" target="_blank" rel="noopener" class="btn" data-magnetic><span class="inner">Connect on LinkedIn</span></a>
+        <a href="Ishan-Pandey-Resume.pdf" class="btn" download data-magnetic><span class="inner">Résumé (PDF)</span></a>
+      </div>
+      <a class="mail" href="mailto:ishanpandey1995@gmail.com">ishanpandey1995@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Ishan Nath Pandey</span><span>Program Manager · Digital Program &amp; Delivery Operations</span></div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const root = document.documentElement;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* theme */
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    readParticleColor();
+  });
+
+  /* pointer state */
+  const mouse = { x: innerWidth / 2, y: innerHeight / 2, active: false };
+  const dot = document.getElementById('cDot'), ring = document.getElementById('cRing');
+  const spot = document.getElementById('spotlight');
+  let rx = mouse.x, ry = mouse.y;
+  if (fine) document.body.classList.add('has-cursor');
+  addEventListener('mousemove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+    dot.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+    spot.style.setProperty('--sx', e.clientX + 'px'); spot.style.setProperty('--sy', e.clientY + 'px');
+  });
+  document.addEventListener('mouseleave', () => mouse.active = false);
+  addEventListener('mousedown', () => ring.classList.add('down'));
+  addEventListener('mouseup', () => ring.classList.remove('down'));
+  document.querySelectorAll('a,button,.chip,.card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+  (function follow() {
+    rx += (mouse.x - rx) * 0.18; ry += (mouse.y - ry) * 0.18;
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    requestAnimationFrame(follow);
+  })();
+
+  /* magnetic buttons */
+  if (fine && !reduce) document.querySelectorAll('[data-magnetic]').forEach(el => {
+    const inner = el.querySelector('.inner');
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      el.style.transform = `translate(${dx * 0.3}px,${dy * 0.4}px)`;
+      if (inner) inner.style.transform = `translate(${dx * 0.12}px,${dy * 0.15}px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s';
+      el.style.transform = ''; if (inner) inner.style.transform = '';
+      setTimeout(() => el.style.transition = '', 500);
+    });
+  });
+
+  /* chips nudge away from cursor */
+  if (fine && !reduce) document.querySelectorAll('.chip').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.15}px,${(e.clientY - r.top - r.height / 2) * 0.3}px) scale(1.06)`;
+    });
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+
+  /* tilt cards + glare, stat glow */
+  document.querySelectorAll('.tilt').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', px * 100 + '%'); card.style.setProperty('--my', py * 100 + '%');
+      if (fine && !reduce) card.style.transform = `rotateX(${(0.5 - py) * 8}deg) rotateY(${(px - 0.5) * 10}deg)`;
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+  document.querySelectorAll('.stat').forEach(s => s.addEventListener('mousemove', e => {
+    const r = s.getBoundingClientRect();
+    s.style.setProperty('--mx', e.clientX - r.left + 'px'); s.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
+
+  /* typed roles */
+  const roles = ['Program Manager', 'Project Manager', 'Delivery Lead', 'Digital Operations Lead'];
+  const typed = document.getElementById('typed');
+  if (!reduce) {
+    let i = 0, j = roles[0].length, del = true;
+    setTimeout(function tick() {
+      const w = roles[i];
+      j += del ? -1 : 1; typed.textContent = w.slice(0, j);
+      let wait = del ? 45 : 85;
+      if (!del && j === w.length) { del = true; wait = 2200; }
+      else if (del && j === 0) { del = false; i = (i + 1) % roles.length; wait = 300; }
+      setTimeout(tick, wait);
+    }, 2600);
+  }
+
+  /* reveal + counters */
+  const count = el => {
+    const target = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0;
+    if (reduce) { el.textContent = target.toFixed(dec); return; }
+    const t0 = performance.now(), dur = 1800;
+    (function step(t) {
+      const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = (target * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(count);
+    io.unobserve(en.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el, k) => {
+    el.style.transitionDelay = (el.parentElement.querySelectorAll(':scope > .reveal').length > 1 ? ([...el.parentElement.children].indexOf(el) % 4) * 0.08 : 0) + 's';
+    io.observe(el);
+  });
+
+  /* scroll: progress, nav, timeline fill, active link */
+  const prog = document.getElementById('progress'), nav = document.getElementById('nav');
+  const tl = document.getElementById('timeline'), fill = document.getElementById('tlFill');
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    nav.classList.toggle('scrolled', scrollY > 20);
+    const r = tl.getBoundingClientRect();
+    const p = Math.min(Math.max((innerHeight * 0.6 - r.top) / r.height, 0), 1);
+    fill.style.height = (p * (r.height - 16)) + 'px';
+    let cur = -1; secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = k; });
+    links.forEach((a, k) => a.classList.toggle('active', k === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* hero particle network */
+  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  let W, H, pts = [], pc = '122,162,255', dpr = Math.min(devicePixelRatio || 1, 2), heroVisible = true;
+  function readParticleColor() { pc = getComputedStyle(root).getPropertyValue('--particle').trim() || pc; }
+  function size() {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(Math.floor(W * H / 11000), 120);
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .6 }));
+  }
+  readParticleColor(); size();
+  addEventListener('resize', size);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readParticleColor);
+  new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe(cv);
+  function draw() {
+    requestAnimationFrame(draw);
+    if (!heroVisible) return;
+    ctx.clearRect(0, 0, W, H);
+    const cr = cv.getBoundingClientRect(), mx = mouse.x - cr.left, my = mouse.y - cr.top, R = 170;
+    for (const p of pts) {
+      if (!reduce) { p.x += p.vx; p.y += p.vy; }
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      if (mouse.active) {
+        const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+        if (d < R && d > 0) { const f = (R - d) / R * 1.4; p.x += dx / d * f; p.y += dy / d * f; }
+      }
+    }
+    for (let a = 0; a < pts.length; a++) {
+      const p = pts[a];
+      for (let b = a + 1; b < pts.length; b++) {
+        const q = pts[b], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 120) { ctx.strokeStyle = `rgba(${pc},${(1 - d / 120) * .22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+      }
+      if (mouse.active) {
+        const d = Math.hypot(p.x - mx, p.y - my);
+        if (d < R + 60) { ctx.strokeStyle = `rgba(${pc},${(1 - d / (R + 60)) * .55})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mx, my); ctx.stroke(); }
+      }
+      ctx.fillStyle = `rgba(${pc},.75)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
